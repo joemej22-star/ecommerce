@@ -4,6 +4,7 @@ import { useCart } from '@/context/CartContext'
 import { useRouter } from 'expo-router'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import CartItem from '@/components/CartItem'
+import Header from '@/components/Header'
 
 export default function Cart() {
 
