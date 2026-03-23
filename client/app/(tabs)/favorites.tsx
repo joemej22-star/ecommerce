@@ -3,7 +3,6 @@ import React from 'react'
 import { useRouter } from 'expo-router'
 import { useWishlist } from '@/context/WishlistcContext'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import React from 'react'
 import ProductCard from '@/components/ProductCard'
 import Header from '@/components/Header'
 

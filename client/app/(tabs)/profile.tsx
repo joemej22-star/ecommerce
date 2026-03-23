@@ -7,13 +7,15 @@ import Header from '@/components/Header'
 import { ScrollView } from 'react-native-gesture-handler'
 import { Ionicons } from '@expo/vector-icons'
 import { COLORS, PROFILE_MENU } from '@/assets/constants'
+import { useClerk } from '@clerk/clerk-expo'
 
 export default function Profile() {
 
-  const {user} = {user: dummyUser}
+  const {user, signOut} = useClerk()
   const router = useRouter()
 
   const handleLogout = async () => {
+    await signOut();
     router.replace("/sign-in")
   }
 
@@ -23,6 +25,7 @@ export default function Profile() {
 
       <ScrollView className='flex-1 px-4' contentContainerStyle={!user ? {flex: 1, justifyContent: "center", alignItems: "center"} : {paddingTop: 16 }}>
         (!user ? (
+          {/* Guest User Screen */}
           <View className='items-center w-full'>
             <View className='w-24 h-24 rounded-full bg-gray-200 items-center justify-center mb-6'>
               <Ionicons name='person' size={40} color={COLORS.secondary}/>
