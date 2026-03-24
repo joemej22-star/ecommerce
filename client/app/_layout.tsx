@@ -5,7 +5,7 @@ import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistcContext";
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import { ClerkProvider } from "@clerk/clerk-expo";
-import { TokenCache } from "@clerk/clerk-expo";
+import { tokenCache } from "@clerk/clerk-expo/token-cache";
 
 export default function RootLayout() {
   return (

@@ -16,7 +16,7 @@ export default function Favorites() {
     <SafeAreaView className='flex-1 bg-surface' edges={['top']}>
       <Header title='Wishlist' showMenu showCart/>
 
-      {wishlist.length > 0} ? (
+      {wishlist.length > 0 ? (
         <ScrollView className='flex-1 px-4 mt-4' showsVerticalScrollIndicator={false}>
           <View className='flex-row flex-wrap justify-between'>
           {wishlist.map((product)=>(
@@ -31,7 +31,7 @@ export default function Favorites() {
             <Text className='text-primary font-bold'>Start Shopping</Text>
           </TouchableOpacity>
         </View>
-      )
+      )}
     </SafeAreaView>
   )
 }

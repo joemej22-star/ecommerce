@@ -145,7 +145,6 @@ export default function Checkout() {
             <Text className='text-secondary text-xl'>Shipping</Text>
             <Text className='font-bold'>${shipping.toFixed(2)}</Text>
           </View>
-        </View>
           {/* Total */}
           <View className='flex-row justify-between mb-2'>
             <Text className='text-secondary text-xl font-bold'>Shipping</Text>

@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { TextInput } from 'react-native-gesture-handler'
 import { COLORS } from '@/assets/constants'
 import ProductCard from '@/components/ProductCard'
+import Header from '@/components/Header'
 
 export default function Shop() {
 
@@ -32,7 +33,7 @@ export default function Shop() {
                 setProducts(prev=> [...prev, ...paginatedData])
             }
 
-            setHasMore(end > dummyProducts.length)
+            setHasMore(end < dummyProducts.length)
             setPage(pageNumber)
 
         } catch (error) {
@@ -48,13 +49,13 @@ export default function Shop() {
     },[])
 
     const loadMore = ()=>{
-        if(!loadingMore && !loading && !hasMore){
+        if(!loadingMore && !loading && hasMore){
             fetchProducts(page + 1)
         }
     }
 
   return (
-    <SafeAreaView className='flex-1 bg-surface' edges={{`top`}}>
+    <SafeAreaView className='flex-1 bg-surface' edges={['top']}>
         <Header title='Shop' showBack showCart/>
 
         <View className='flex-row gap-2 mb-3 mx-4 my-2'>
@@ -73,9 +74,9 @@ export default function Shop() {
                 <ActivityIndicator size="large" color={COLORS.primary}/>
             </View>
         ) : (
-            <FlatList data={products} keyExtractor={(item)=> item._id} numColumns={2} contentContainerStyle={{padding: 16, paddingBottom: 100}} columnWrapperStyle={{ justifyContent: 'space-between'}} renderItem={({item})=> {
+            <FlatList data={products} keyExtractor={(item)=> item._id} numColumns={2} contentContainerStyle={{padding: 16, paddingBottom: 100}} columnWrapperStyle={{ justifyContent: 'space-between'}} renderItem={({item})=> (
                 <ProductCard product={item}/>
-            }}
+            )}
             
             onEndReached={loadMore}
             onEndReachedThreshold={0.5}

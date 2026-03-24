@@ -8,14 +8,14 @@ import Header from '@/components/Header'
 
 export default function Cart() {
 
-  const {cartItems, cartTotal, removeFromCart. updateQuantity} = useCart()
+  const {cartItems, cartTotal, removeFromCart, updateQuantity} = useCart()
   const router = useRouter()
 
   const shipping = 2.00;
   const total = cartTotal + shipping;
 
   return (
-    <SafeAreaView className='flex-1 bg-surface' edges={{'top'}}>
+    <SafeAreaView className='flex-1 bg-surface' edges={['top']}>
       <Header title='My Cart' showBack/>
 
       {cartItems.length > 0 ? (

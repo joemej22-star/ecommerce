@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '@/assets/constants';
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
+import { Product } from '@/assets/constants/types';
 
 const { width } = Dimensions.get(`window`)
 
@@ -55,13 +56,13 @@ export default function ProductDetails() {
     const handleAddToCart = () => {
         if(!selectedSize) {
             Toast.show({
-                type: 'Info',
+                type: 'info',
                 text1: 'No Size Selected',
                 text2: 'Please select a size'
             })
             return;
         }
-        addToCart(product, selectedSize || "")
+        addToCart(product, selectedSize)
     }
 
     return (
@@ -70,7 +71,7 @@ export default function ProductDetails() {
                 {/* Image Carousel */}
                 <View className='relative h-[450px] bg-gray-100 mb-6'>
                     <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} scrollEventThrottle={16} onScroll={(e) => {
-                        const Slide = Math.ceil(e.nativeEvent.contentOffset.x / e.nativeEvent.layoutMeasurement.width)
+                        const slide = Math.ceil(e.nativeEvent.contentOffset.x / e.nativeEvent.layoutMeasurement.width)
                         setActiveImageIndex(slide)
                     }}>
                         {product.images?.map((img, index) => (
@@ -133,13 +134,12 @@ export default function ProductDetails() {
                 <Text className='text-secondary leading-6 mb-6'>
                     {product.description}
                 </Text>
-            </View>
 
         </ScrollView>
 
         {/* Footer */}
             <View className='absolute bottom-0 left-0 flex-row right-0 p-4 bg-white border-t border-gray-100'>
-                <TouchableOpacity onPress={handleAddToCart}className='w-4/5 bg-primary py-4 rounded-full items-center shadow-lg flex-row justify-center'>
+                <TouchableOpacity onPress={handleAddToCart} className='w-4/5 bg-primary py-4 rounded-full items-center shadow-lg flex-row justify-center'>
                     <Ionicons name='bag-outline' size={20}/>
                     <Text className='text-white font-bold text-base ml-2'>Add to Cart</Text>
                 </TouchableOpacity>

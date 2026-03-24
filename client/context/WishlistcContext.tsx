@@ -20,22 +20,22 @@ export function WishlistProvider({children}: {children: ReactNode}){
             setWishlist((prev)=>{
                 const exists = prev.some((p)=> p._id === product._id);
                 if(exists){
-                    return prev.filter((p)=> p._id === product._id)
+                    return prev.filter((p)=> p._id !== product._id)
                 }
                 return [...prev, product]
             })
         }
 
                 const isInWishlist = (productId: string) => {
-                    return wishlist.some((p)=> p._id === product._id);
+                    return wishlist.some((p)=> p._id === productId);
         }
 
         useEffect(()=>{
-            fetchWishlist
+            fetchWishlist()
         },[])
 
     return (
-        <WishlistContext.Provider value={{wishlist, laoding, isInWishlist, toggleWishlist}}>
+        <WishlistContext.Provider value={{wishlist, loading, isInWishlist, toggleWishlist}}>
             {children}
         </WishlistContext.Provider>
     )
