@@ -1,7 +1,23 @@
 import { Stack } from "expo-router";
 
 import '@/global.css';
+import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistcContext";
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import { ClerkProvider } from "@clerk/clerk-expo";
+import { TokenCache } from "@clerk/clerk-expo";
 
 export default function RootLayout() {
-  return <Stack />;
+  return (
+
+    <GestureHandlerRootView style={{flex:1}}>
+      <ClerkProvider tokenCache={tokenCache}>
+        <CartProvider>
+          <WishlistProvider>
+            <Stack screenOptions={{headerShown: false}}/>
+          </WishlistProvider>
+        </CartProvider>
+      </ClerkProvider>
+    </GestureHandlerRootView>
+  )
 }
