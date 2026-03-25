@@ -16,7 +16,7 @@ export default function Checkout() {
 
   const { getToken } = useAuth()
 
-  const {cartTotal} = useCart()
+  const {cartTotal, clearCart} = useCart()
   const router = useRouter()
 
   const [loading, setLoading] = useState(false)
@@ -74,7 +74,7 @@ export default function Checkout() {
       const payload = {
         shippingAddress: selectedAddress,
         notes: "Placed via App",
-        paymentMethod: "cash,"
+        paymentMethod: "cash"
       }
 
       const token = await getToken()
@@ -143,10 +143,10 @@ export default function Checkout() {
           <Text className='text-lg font-bold text-primary mb-4'>Payment Method</Text>
 
           {/* Cash on Delivery Option */}
-          <TouchableOpacity onPress={()=>setPaymentMethod('cash')} className={`bg-white p-4 rounded xl mb-4 shadow-sm flex-row items-center border-2 ${paymentMethod === 'cash' ? 'border-primary' : 'border-transparent'}`}>
+          <TouchableOpacity onPress={()=>setPaymentMethod('cash')} className={`bg-white p-4 rounded-xl mb-4 shadow-sm flex-row items-center border-2 ${paymentMethod === 'cash' ? 'border-primary' : 'border-transparent'}`}>
             <Ionicons name='cash-outline' size={24} color={COLORS.primary} className='mr-3'/>
             <View className='ml-3 flex-1'>
-              <Text className='ext-base font-bold text-primary'>Cash on Delivery</Text>
+              <Text className='text-base font-bold text-primary'>Cash on Delivery</Text>
               <Text className='text-secondary text-xs mt-1'>Pay when you recieve the order</Text>
             </View>
             {paymentMethod === 'cash' && (
@@ -155,10 +155,10 @@ export default function Checkout() {
           </TouchableOpacity>
 
           {/* Stripe Option */}
-          <TouchableOpacity onPress={()=>setPaymentMethod('stripe')} className={`bg-white p-4 rounded xl mb-4 shadow-sm flex-row items-center border-2 ${paymentMethod === 'stripe' ? 'border-primary' : 'border-transparent'}`}>
+          <TouchableOpacity onPress={()=>setPaymentMethod('stripe')} className={`bg-white p-4 rounded-xl mb-4 shadow-sm flex-row items-center border-2 ${paymentMethod === 'stripe' ? 'border-primary' : 'border-transparent'}`}>
             <Ionicons name='card-outline' size={24} color={COLORS.primary} className='mr-3'/>
             <View className='ml-3 flex-1'>
-              <Text className='ext-base font-bold text-primary'>Pay with Card</Text>
+              <Text className='text-base font-bold text-primary'>Pay with Card</Text>
               <Text className='text-secondary text-xs mt-1'>Credit or Debit card</Text>
             </View>
             {paymentMethod === 'stripe' && (
@@ -190,10 +190,10 @@ export default function Checkout() {
           {/* Total */}
           <View className='flex-row justify-between mb-2'>
             <Text className='text-secondary text-xl font-bold'>Shipping</Text>
-            <Text className='text-secondary text-xl font-bold'>${shipping.toFixed(2)}</Text>
+            <Text className='text-secondary text-xl font-bold'>${total.toFixed(2)}</Text>
           </View>
           {/* Place Order Button */}
-          <TouchableOpacity className={`p=4 rounded-xl items-center ${loading ? 'bg-gray-400' : 'bg-primary'}`} onPress={handlePlaceOrder} disabled={loading}>
+          <TouchableOpacity className={`p-4 rounded-xl items-center ${loading ? 'bg-gray-400' : 'bg-primary'}`} onPress={handlePlaceOrder} disabled={loading}>
             {loading ? <ActivityIndicator/> : <Text
             className='text-white font-bold text-lg'>Place Order</Text>}
           </TouchableOpacity>
