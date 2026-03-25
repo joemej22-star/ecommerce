@@ -3,12 +3,12 @@ import React, { useEffect, useState } from 'react'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistcContext';
-import { dummyProducts } from '@/assets/assets';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '@/assets/constants';
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
 import { Product } from '@/assets/constants/types';
+import api from '@/constants/api';
 
 const { width } = Dimensions.get(`window`)
 
@@ -20,15 +20,24 @@ export default function ProductDetails() {
     const [loading, setLoading] = useState(true)
 
     const { addToCart, cartItems , itemCount} = useCart()
-    const { toggleWishlist, isInWishList } = useWishlist()
+    const { toggleWishlist, isInWishlist } = useWishlist()
 
     const [selectedSize, setSelectedSize] = useState<string | null>(null)
     const [activeImageIndex, setActiveImageIndex] = useState(0)
 
     const fetchProduct = async () => {
-        const found: any = dummyProducts.find((product) => product._id === id);
-        setProduct(found ?? null);
-        setLoading(false)
+        try {
+            const { data } = await api.get(`/products/${id}`);
+            setProduct(data.data)
+        } catch (error: any) {
+            Toast.show({
+                type: 'error',
+                text1: 'Faied to Fetch Product',
+                text2: error.response?.data?.message || "Something went wrong"
+            })
+        } finally {
+            setLoading(false)
+        }
     }
 
     useEffect(() => {
@@ -51,7 +60,7 @@ export default function ProductDetails() {
         )
     }
 
-    const isLiked = isInWishList(product._id)
+    const isLiked = isInWishlist(product._id)
 
     const handleAddToCart = () => {
         if(!selectedSize) {

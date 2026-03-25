@@ -3,7 +3,7 @@ import { Product, WishlistContextType } from "@/assets/constants/types";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 
 
-const WishlistContext = createContext<WishlistContextType || undefined>(undefined)
+const WishlistContext = createContext<WishlistContextType | undefined>(undefined)
 
 export function WishlistProvider({children}: {children: ReactNode}){
 
